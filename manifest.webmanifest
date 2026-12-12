@@ -1,0 +1,23 @@
+{
+    "name": "Tabla Periódica interactiva",
+    "short_name": "Tabla Periódica",
+    "description": "Aprende la tabla periódica de forma visual: propiedades, historia, usos y su versión con alimentos.",
+    "lang": "es",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#f7f8fc",
+    "theme_color": "#4f46e5",
+    "categories": ["education"],
+    "icons": [
+        { "src": "iconos/icono-192.png", "sizes": "192x192", "type": "image/png" },
+        { "src": "iconos/icono-512.png", "sizes": "512x512", "type": "image/png" },
+        { "src": "iconos/icono-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+        { "src": "iconos/icono.svg", "sizes": "any", "type": "image/svg+xml" }
+    ],
+    "shortcuts": [
+        { "name": "Elementos", "url": "./#/elementos", "icons": [{ "src": "iconos/icono-192.png", "sizes": "192x192" }] },
+        { "name": "Alimentos", "url": "./#/alimentos", "icons": [{ "src": "iconos/icono-192.png", "sizes": "192x192" }] }
+    ]
+}

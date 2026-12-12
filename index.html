@@ -1,32 +1,163 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta lang="es" />
+    <meta name="description" content="Explora la tabla periódica de los elementos de forma interactiva: propiedades, historia, usos y una versión divertida con alimentos." />
+    <meta name="theme-color" content="#4f46e5" />
+    <title>Tabla Periódica</title>
+
+    <!-- Aplica el tema guardado antes de pintar, para evitar parpadeos -->
+    <script>
+        (function () {
+            var t = localStorage.getItem("tema");
+            if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "oscuro" : "claro";
+            document.documentElement.dataset.tema = t;
+        })();
+    </script>
+
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="iconos/icono.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="iconos/icono-180.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Tabla Periódica" />
+    <meta property="og:title" content="Tabla Periódica interactiva" />
+    <meta property="og:description" content="Aprende la tabla periódica de forma visual: propiedades, historia, usos ¡y su versión con alimentos!" />
+    <meta property="og:image" content="iconos/icono-512.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
     <link rel="stylesheet" href="tablaPeriodica.css" />
     <link rel="stylesheet" href="tablaAlimentos.css" />
     <script src="constantes.js"></script>
-    <script src="coincidenciaAlimentos.js"></script>    
-    <title>Tabla Periódica</title>
+    <script src="coincidenciaAlimentos.js"></script>
 </head>
 <body>
-    <div class="contenedor">
-        <h1 id="titulo">Tabla periódica de los elementos</h1>
-        <div id="contenido" class="contenido">
-        </div>
-        <div class="">
-            <a id="verComo" class="boton">
-                <span id="textoBtn">Ver como alimentos</span>
-            </a>
-        </div>
-        <div id="detail" class="modal">
-            <div class="modal-content">
-                <div class="closeModal"> <span class="close">&times;</span> </div>                
-                <div id="elementDetail"></div>
+    <!-- Iconos (estilo trazo, 24x24) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="i-atomo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/></symbol>
+            <symbol id="i-manzana" viewBox="0 0 24 24"><path d="M12 7c-1.5-1-4-1.3-5.6.2C4.5 9 4.6 12.6 6 15.5 7.2 18 9 20.5 10.6 20.5c.8 0 1-.5 1.4-.5s.6.5 1.4.5C15 20.5 16.8 18 18 15.5c1.4-2.9 1.5-6.5-.4-8.3C16 5.7 13.5 6 12 7Z"/><path d="M12 7c0-2 1-3.5 3-4"/></symbol>
+            <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+            <symbol id="i-luna" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+            <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+            <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+            <symbol id="i-izq" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+            <symbol id="i-der" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+            <symbol id="i-libro" viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20"/></symbol>
+            <symbol id="i-reloj" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+            <symbol id="i-matraz" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+            <symbol id="i-termometro" viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0Z"/></symbol>
+            <symbol id="i-capas" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7l10-5Z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></symbol>
+            <symbol id="i-rayo" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+            <symbol id="i-corazon" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8Z"/></symbol>
+            <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></symbol>
+            <symbol id="i-fuego" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.4.4 1.6 1.6 2.9 2.5 2.9Z"/></symbol>
+            <symbol id="i-flechas" viewBox="0 0 24 24"><path d="M7 16 3 12l4-4M17 8l4 4-4 4M3 12h18"/></symbol>
+            <symbol id="i-tabla" viewBox="0 0 24 24"><rect x="1.2" y="5.0" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="1.2" y="7.8" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="1.2" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="1.2" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="1.2" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="4.0" y="7.8" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="4.0" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="4.0" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="4.0" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="6.8" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="6.8" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="6.8" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="9.6" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="9.6" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="9.6" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="12.4" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="12.4" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="12.4" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="15.2" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="15.2" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="15.2" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none" opacity=".5"/><rect x="18.0" y="7.8" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="18.0" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="18.0" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="18.0" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="20.8" y="5.0" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="20.8" y="7.8" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="20.8" y="10.6" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="20.8" y="13.4" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/><rect x="20.8" y="16.2" width="2.2" height="2.2" rx=".5" fill="currentColor" stroke="none"/></symbol>
+            <symbol id="i-compartir" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></symbol>
+            <symbol id="i-descargar" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></symbol>
+            <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></symbol>
+        </defs>
+    </svg>
+
+    <header class="barra">
+        <div class="barra__marca">
+            <span class="logo" aria-hidden="true"><svg class="icono"><use href="#i-tabla"/></svg></span>
+            <div>
+                <p class="barra__titulo">Tabla Periódica</p>
+                <p class="barra__sub">Aprende jugando con los elementos</p>
             </div>
         </div>
-    </div>
+
+        <div class="selector" role="tablist" aria-label="Modo de visualización">
+            <button id="modoElementos" class="selector__op is-activo" role="tab" aria-selected="true" data-modo="elementos">
+                <svg class="icono"><use href="#i-atomo"/></svg><span>Elementos</span>
+            </button>
+            <button id="modoAlimentos" class="selector__op" role="tab" aria-selected="false" data-modo="alimentos">
+                <svg class="icono"><use href="#i-manzana"/></svg><span>Alimentos</span>
+            </button>
+        </div>
+
+        <div class="barra__acciones">
+        <button id="btnInstalar" class="boton-icono boton-icono--destacado" type="button" hidden
+            aria-label="Instalar app: úsala sin conexión desde tu pantalla de inicio"
+            data-tip="Instalar app" data-tip-desc="Úsala sin conexión y ábrela desde tu pantalla de inicio o escritorio">
+            <svg class="icono"><use href="#i-descargar"/></svg>
+        </button>
+        <button id="btnCompartir" class="boton-icono" type="button" aria-label="Compartir"
+            data-tip="Compartir" data-tip-desc="Envía el enlace de la tabla a tus amigos o compañeros">
+            <svg class="icono"><use href="#i-compartir"/></svg>
+        </button>
+        <button id="btnTema" class="boton-icono" type="button" aria-label="Cambiar entre modo claro y oscuro"
+            data-tip="Modo claro / oscuro" data-tip-desc="Cambia los colores para leer más cómodo">
+            <svg class="icono icono--sol"><use href="#i-sol"/></svg>
+            <svg class="icono icono--luna"><use href="#i-luna"/></svg>
+        </button>
+        </div>
+    </header>
+
+    <main class="contenedor">
+        <section class="intro">
+            <div class="intro__texto">
+                <span class="etiqueta" id="introEtiqueta">118 elementos</span>
+                <h1 id="titulo">Tabla periódica de los elementos</h1>
+                <p id="introDescripcion" class="intro__desc"></p>
+            </div>
+            <label class="buscador">
+                <svg class="icono"><use href="#i-buscar"/></svg>
+                <input id="buscar" type="search" autocomplete="off" placeholder="Busca por nombre, símbolo o número…" aria-label="Buscar" />
+                <span id="conteo" class="buscador__conteo" aria-live="polite"></span>
+            </label>
+        </section>
+
+        <nav id="leyenda" class="leyenda" aria-label="Filtrar por categoría"></nav>
+
+        <section class="tabla-marco">
+            <p class="pista-scroll"><svg class="icono"><use href="#i-flechas"/></svg> Desliza para ver toda la tabla</p>
+            <div class="tabla-scroll">
+                <div id="contenido" class="tabla" role="grid" aria-label="Tabla periódica"></div>
+            </div>
+        </section>
+
+        <section id="comoFunciona" class="como-funciona"></section>
+    </main>
+
+    <footer class="pie">
+        <p class="pie__licencia" xmlns:cc="http://creativecommons.org/ns#" xmlns:dct="http://purl.org/dc/terms/">
+            <a property="dct:title" rel="cc:attributionURL" href="https://gerardohmx.github.io/TablaPeriodica/">Tabla Periódica interactiva</a>
+            por
+            <a rel="cc:attributionURL dct:creator noopener" property="cc:attributionName" href="https://github.com/GerardoHMX" target="_blank">Gerardo Huizar Castro</a>
+            está bajo licencia
+            <a class="pie__cc" href="https://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer"
+                aria-label="Creative Commons Atribución-NoComercial-CompartirIgual 4.0 Internacional">
+                CC BY-NC-SA 4.0
+                <span class="pie__iconos" aria-hidden="true">
+                    <img src="iconos/licencia/cc.svg" alt="CC" width="20" height="20" />
+                    <img src="iconos/licencia/by.svg" alt="BY" width="20" height="20" />
+                    <img src="iconos/licencia/nc.svg" alt="NC" width="20" height="20" />
+                    <img src="iconos/licencia/sa.svg" alt="SA" width="20" height="20" />
+                </span>
+            </a>
+        </p>
+    </footer>
+
+    <dialog id="detail" class="modal" aria-labelledby="detalleTitulo">
+        <div class="modal__barra">
+            <button class="boton-icono" type="button" data-nav="-1" aria-label="Anterior"><svg class="icono"><use href="#i-izq"/></svg></button>
+            <button class="boton-icono" type="button" data-nav="1" aria-label="Siguiente"><svg class="icono"><use href="#i-der"/></svg></button>
+            <span class="modal__espacio"></span>
+            <button class="boton-icono close" type="button" aria-label="Cerrar" autofocus><svg class="icono"><use href="#i-cerrar"/></svg></button>
+        </div>
+        <div id="elementDetail" class="modal__cuerpo"></div>
+    </dialog>
+
+    <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+    <div id="tooltip" class="tooltip" role="tooltip"></div>
+
     <script src="elementosDeLaTablaPeriodica.js"></script>
 </body>
 </html>

@@ -1,97 +1,32 @@
-.descripcion {
-    font-size: 1.2vm;
-    text-wrap: wrap;
-    padding: 3vw;
-    text-align: justify;
-}
+/* =========================================================
+   Tabla de alimentos — matiz por grupo nutricional
+   (los colores de fondo/texto se calculan en tablaPeriodica.css
+    y se adaptan solos al modo claro u oscuro)
+   ========================================================= */
 
-/* Boton*/
-.boton {
-    background-color: #4CAF50;
-    border: none;
-    color: white;
-    padding: 15px 32px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 16px;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 2px;
-}
+.cat-frutas        { --h: 350; }
+.cat-verduras      { --h: 135; }
+.cat-carnes        { --h: 8; }
+.cat-pescados      { --h: 205; }
+.cat-mariscos      { --h: 188; }
+.cat-lacteos       { --h: 220; --cat-s-fondo: 35%; }
+.cat-cereales      { --h: 45; }
+.cat-panaderia     { --h: 30; }
+.cat-pastas        { --h: 55; }
+.cat-legumbres     { --h: 95; }
+.cat-leguminosas   { --h: 80; }
+.cat-frutos-secos  { --h: 25; --cat-s-fondo: 45%; }
+.cat-tuberculos    { --h: 60; --cat-s-fondo: 35%; }
+.cat-hierbas       { --h: 160; }
+.cat-especias      { --h: 15; --cat-s-fondo: 60%; }
+.cat-postres       { --h: 320; }
+.cat-dulces        { --h: 300; }
+.cat-bebidas       { --h: 240; }
+.cat-botanas       { --h: 270; }
+.cat-comida-rapida { --h: 0; --cat-s-fondo: 60%; }
 
-.boton:hover {
-    background-color: #45a049;
-}   
-
-
-/* Colores */
-.cereales {
-    background-color: #e2eeff;
-    color: #0060f0;
-}
-
-.postres {
-    background-color: #ffe7e7;
-    color: #d60024;
-}
-
-.frutas {
-    background-color: #d8f8ff;
-    color: #00758c;
-}
-
-.verduras {
-    background-color: #f3e8fd;
-    color: #6232ec;
-}
-
-.mariscos {
-    background-color: #dff3ff;
-    color: #003355;
-}
-
-.frutossecos,
-.pescados {
-    background-color: #fef7e0;
-    color: #945700;
-}
-
-.lacteos,
-.hierbas {
-    background-color: #eaeef0;
-    color: #045d6fc2;
-}
-
-.hierbas,
-.legumbres,
-.tuberculos {
-    background-color: #cbffee;
-    color: #049b6a;
-}
-
-.legumbres,
-.leguminosas,
-.especias {
-    background-color: #ffe6d4;
-    color: #c73200;
-}
-
-.bebidas,
-.dulces,
-.comidarapida {
-    background-color: #dff3ff;
-    color: #003355;
-}
-
-.carnes,
-.panaderia {
-    background-color: #f0ffa3;
-    color: #3b8b06;
-}
-
-.pastas,
-.botanas {
-    color: gray;
-    background-color:#fffab6;
-}
+/* Colores de las barras de macronutrientes */
+.nutri-proteinas     { --color: #6366f1; }
+.nutri-grasas        { --color: #f59e0b; }
+.nutri-carbohidratos { --color: #0ea5e9; }
+.nutri-fibra         { --color: #22c55e; }

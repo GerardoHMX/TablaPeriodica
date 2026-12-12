@@ -2792,7 +2792,7 @@ const elementos = [
         "usos": "El gadolinio se utiliza en aleaciones, en cerámica, en vidrio, en imanes y en medicamentos. El gadolinio se utiliza en aleaciones, en cerámica, en vidrio, en imanes y en medicamentos.",
         "grupo": 3,
         "periodo": 9,
-        "tipo": "Otros metales"
+        "tipo": "Lantanido"
     },
     {
         "numeroAtomico": 65,
