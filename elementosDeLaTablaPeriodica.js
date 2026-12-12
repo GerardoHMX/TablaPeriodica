@@ -367,15 +367,18 @@ function cabecera(x, titulo, subtitulo, categoria, catTexto, lateral = "") {
         </header>`;
 }
 
-function botonesAccion(x, otroModo, texto) {
+function botonesAccion(x, otroModo, texto, { conCompartir = true } = {}) {
+    const compartir = conCompartir
+        ? `<button type="button" class="enlace-cruzado" data-compartir-detalle>
+                ${icono("compartir")} Compartir
+            </button>`
+        : "";
     return `
         <div class="etiquetas">
             <button type="button" class="enlace-cruzado" data-cruzar="${otroModo}" data-num="${x.numeroAtomico}">
                 ${icono(otroModo === "alimentos" ? "manzana" : "atomo")} ${texto}
             </button>
-            <button type="button" class="enlace-cruzado" data-compartir-detalle>
-                ${icono("compartir")} Compartir
-            </button>
+            ${compartir}
         </div>`;
 }
 
@@ -415,7 +418,7 @@ function detalleElemento(x) {
                 ["Estados de oxidación", valor(oxidacion)],
                 ["Valencia", valor(x.valencia)],
             ]))}
-            ${alimento ? botonesAccion(x, "alimentos", `Ver como alimento: ${alimento.nombreAlimento}`) : ""}
+            ${alimento ? botonesAccion(x, "alimentos", `Ver como alimento: ${alimento.nombreAlimento}`, { conCompartir: false }) : ""}
         </div>`;
 }
 
