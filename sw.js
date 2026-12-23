@@ -1,6 +1,6 @@
 /* Service worker: permite usar la tabla sin conexión.
    Cambia VERSION cada vez que publiques cambios para refrescar la caché. */
-const VERSION = "tabla-v9";
+const VERSION = "tabla-v10";
 const ARCHIVOS = [
     "./",
     "index.html",
@@ -13,10 +13,6 @@ const ARCHIVOS = [
     "iconos/icono.svg",
     "iconos/icono-192.png",
     "iconos/icono-512.png",
-    "iconos/licencia/cc.svg",
-    "iconos/licencia/by.svg",
-    "iconos/licencia/nc.svg",
-    "iconos/licencia/sa.svg",
 ];
 
 self.addEventListener("install", (e) => {

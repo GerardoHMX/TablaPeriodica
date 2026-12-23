@@ -563,7 +563,7 @@ h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); font-weight: 700; }
     font-size: .85rem;
     color: var(--texto-3);
 }
-.pie__licencia { line-height: 2; }
+.pie__credito { line-height: 2; }
 .pie a {
     color: var(--texto-2);
     font-weight: 600;
@@ -572,11 +572,6 @@ h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); font-weight: 700; }
     transition: color .2s, border-color .2s;
 }
 .pie a:hover { color: var(--marca); border-color: currentColor; }
-.pie__cc { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.pie a.pie__cc:hover { border-color: transparent; }
-.pie__iconos { display: inline-flex; gap: 3px; }
-.pie__iconos img { display: block; width: 20px; height: 20px; transition: transform .2s var(--suave); }
-.pie__cc:hover .pie__iconos img { transform: translateY(-2px); }
 
 /* ---------- Modal de detalle ---------- */
 .modal {
@@ -847,7 +842,7 @@ h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); font-weight: 700; }
 
 @keyframes hoja-sube { from { transform: translateY(40%); opacity: .4; } }
 
-/* Deja sitio al botón «Opinar» para que no tape la licencia */
+/* Deja sitio al botón «Opinar» para que no tape el crédito */
 @media (max-width: 760px) {
     .pie { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 }
