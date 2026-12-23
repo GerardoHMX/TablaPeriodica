@@ -846,3 +846,8 @@ h1 { font-size: clamp(1.8rem, 1.2rem + 2.4vw, 3rem); font-weight: 700; }
 }
 
 @keyframes hoja-sube { from { transform: translateY(40%); opacity: .4; } }
+
+/* Deja sitio al botón «Opinar» para que no tape la licencia */
+@media (max-width: 760px) {
+    .pie { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+}
