@@ -1,6 +1,6 @@
 /* Service worker: permite usar la tabla sin conexión.
    Cambia VERSION cada vez que publiques cambios para refrescar la caché. */
-const VERSION = "tabla-v8";
+const VERSION = "tabla-v9";
 const ARCHIVOS = [
     "./",
     "index.html",
@@ -38,6 +38,8 @@ self.addEventListener("fetch", (e) => {
     const url = new URL(e.request.url);
     const propio = url.origin === location.origin;
     const fuentes = url.hostname.endsWith("fonts.googleapis.com") || url.hostname.endsWith("fonts.gstatic.com");
+    // Comparte dominio con el widget de Lienzo Web: ese va siempre directo a la red
+    if (url.pathname.startsWith("/lienzo-web/")) return;
     if (!propio && !fuentes) return;
 
     e.respondWith(
