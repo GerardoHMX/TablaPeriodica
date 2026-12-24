@@ -1,6 +1,6 @@
 /* Service worker: permite usar la tabla sin conexión.
    Cambia VERSION cada vez que publiques cambios para refrescar la caché. */
-const VERSION = "tabla-v10";
+const VERSION = "tabla-v11";
 const ARCHIVOS = [
     "./",
     "index.html",
