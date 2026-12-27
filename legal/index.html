@@ -5,17 +5,26 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Aviso legal, privacidad y cookies · Tabla periódica</title>
 <meta name="description" content="Quién está detrás de Tabla periódica, qué datos se tratan y qué se guarda en tu dispositivo.">
-<meta name="color-scheme" content="light dark">
+<script>try{const t=localStorage.getItem('legal-tema');if(t==='claro'||t==='oscuro')document.documentElement.dataset.tema=t}catch{}</script>
 <style>
-:root{color-scheme:light dark;--fondo:#fff;--panel:#f4f5f8;--texto:#1b1d24;--suave:#4d5261;--linea:#d9dce4;--marca:#5b3fd6;--enlace:var(--marca)}
-@media (prefers-color-scheme:dark){:root{--fondo:#14161c;--panel:#1e212a;--texto:#f1f2f6;--suave:#b9becb;--linea:#383d4a;--enlace:#a9c7ff}}
+:root{color-scheme:light;--fondo:#fff;--panel:#f4f5f8;--texto:#1b1d24;--suave:#4d5261;--linea:#d9dce4;--marca:#5b3fd6;--enlace:var(--marca)}
+@media (prefers-color-scheme:dark){:root:not([data-tema=claro]){color-scheme:dark;--fondo:#14161c;--panel:#1e212a;--texto:#f1f2f6;--suave:#b9becb;--linea:#383d4a;--enlace:#a9c7ff}}
+:root[data-tema=oscuro]{color-scheme:dark;--fondo:#14161c;--panel:#1e212a;--texto:#f1f2f6;--suave:#b9becb;--linea:#383d4a;--enlace:#a9c7ff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fondo);color:var(--texto);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--marca)}
-header a{display:inline-flex;align-items:center;min-height:56px;color:#fff;font-weight:700;text-decoration:none}
-header a:hover{text-decoration:underline}
-header>*,main,footer>*{width:min(780px,100% - 36px);margin-inline:auto;display:block}
+header{background:var(--marca);color:#fff}
+header>*,main,footer>*{width:min(780px,100% - 36px);margin-inline:auto}
+header>div{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-block:6px}
+header a,header button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:#fff;font:inherit;font-weight:700;line-height:1.2;text-decoration:none}
+.volver{margin-right:auto}
+.volver:hover{text-decoration:underline}
+.idiomas{display:flex;overflow:hidden;border:1px solid rgb(255 255 255/.65);border-radius:12px}
+.idiomas a{min-width:46px}
+.idiomas a:hover,#tema:hover{background:rgb(255 255 255/.18)}
+.idiomas [aria-current]{background:#fff;color:var(--marca)}
+#tema{width:46px;padding:0;border:1px solid rgb(255 255 255/.65);border-radius:12px;background:none;cursor:pointer}
+#tema svg{width:20px;height:20px}
 main{padding-block:36px 24px}
 h1,h2,h3{line-height:1.2;text-wrap:balance}
 h1{margin:0;font-size:clamp(1.8rem,1.4rem + 2vw,2.6rem)}
@@ -23,8 +32,10 @@ h2{margin:0 0 12px;font-size:1.55rem}
 h3{margin:26px 0 6px;font-size:1.12rem}
 p{margin:0 0 12px}
 a{color:var(--enlace);text-underline-offset:3px;overflow-wrap:anywhere}
-a:focus-visible,.tabla:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
-header a:focus-visible{outline-color:#fff}
+a:focus-visible,button:focus-visible,.tabla:focus-visible{outline:3px solid var(--enlace);outline-offset:3px}
+header :focus-visible{outline-color:#fff}
+.idiomas a:focus-visible{outline-offset:-5px}
+.idiomas [aria-current]:focus-visible{outline-color:var(--marca)}
 .sub{margin-top:8px;color:var(--suave)}
 .resumen{margin:26px 0;padding:20px 22px;border-radius:14px;background:var(--panel)}
 .resumen h2{font-size:1.15rem}
@@ -42,7 +53,7 @@ footer{margin-top:24px;padding-block:24px 40px;border-top:1px solid var(--linea)
 </style>
 </head>
 <body>
-<header><div><a href="../">← Tabla periódica</a></div></header>
+<header><div><a class="volver" href="../">← Tabla periódica</a><div class="idiomas" role="group" aria-label="Idioma"><a href="./" hreflang="es" lang="es" aria-label="Español" aria-current="true">ES</a><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></div><button id="tema" type="button" data-oscuro="Tema oscuro" data-claro="Tema claro" hidden></button></div></header>
 <main>
 <h1>Aviso legal, privacidad y cookies</h1>
 <p class="sub">Última actualización: 27 de diciembre de 2026.</p>
@@ -93,17 +104,40 @@ footer{margin-top:24px;padding-block:24px 40px;border-top:1px solid var(--linea)
 <p>Las opiniones no llevan nombre. Si quieres retirar la tuya, dinos en qué página y qué día la enviaste, e intentaremos encontrarla. También puedes reclamar ante la <a href="https://www.aepd.es" target="_blank" rel="noopener">Agencia Española de Protección de Datos</a>.</p></section>
 
 <section id="cookies"><h2>Cookies y almacenamiento</h2>
-<p>No usamos cookies propias, de publicidad ni de seguimiento. Sí se guarda en tu navegador lo necesario para funcionar:</p>
+<p>No usamos cookies propias, de publicidad ni de seguimiento. En tu navegador se guarda lo necesario para funcionar:</p>
 <div class="tabla" tabindex="0" role="region" aria-label="Lo que se guarda en tu dispositivo"><table>
 <thead><tr><th scope="col">Nombre</th><th scope="col">Qué guarda</th><th scope="col">Hasta cuándo</th></tr></thead>
 <tbody>
-<tr><th scope="row">tema</th><td>Si prefieres el modo claro u oscuro</td><td>Hasta que lo borres</td></tr>
+<tr><th scope="row">tema</th><td>Si prefieres la tabla en modo claro u oscuro</td><td>Hasta que lo borres</td></tr>
 <tr><th scope="row">modo</th><td>La vista que elegiste</td><td>Hasta que lo borres</td></tr>
 <tr><th scope="row">tabla-v…</th><td>Archivos de la web, para abrirla sin internet</td><td>Hasta que haya otra versión o lo borres</td></tr>
+<tr><th scope="row">legal-tema</th><td>El tema claro u oscuro de esta página de textos legales, solo si lo cambias</td><td>Hasta que lo borres</td></tr>
 </tbody></table></div>
 <p>Este almacenamiento es necesario para el servicio que pides, así que la ley no exige tu consentimiento (art. 22.2 de la <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2002-13758" target="_blank" rel="noopener">LSSI</a>). Puedes borrarlo desde los ajustes de tu navegador.</p>
 <p>Las webs que abras desde aquí, como Stripe o las redes sociales, tienen sus propias cookies. Si algún día usamos otras cookies que necesiten tu permiso, te lo pediremos antes y actualizaremos este texto.</p></section>
 </main>
 <footer><p>Un proyecto de <a href="https://tuwebapp.es/" target="_blank" rel="noopener">Tu web a precio de estudiante</a> · <a href="../">Volver a Tabla periódica</a></p></footer>
+<script>
+(() => {
+  const raiz = document.documentElement, boton = document.getElementById('tema'), sistema = matchMedia('(prefers-color-scheme:dark)');
+  const oscuro = () => raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : sistema.matches;
+  const SOL = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', LUNA = '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>';
+  const pintar = () => {
+    boton.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (oscuro() ? SOL : LUNA) + '</svg>';
+    boton.title = oscuro() ? boton.dataset.claro : boton.dataset.oscuro;
+    boton.setAttribute('aria-label', boton.title);
+  };
+  boton.hidden = false;
+  boton.addEventListener('click', () => {
+    raiz.dataset.tema = oscuro() ? 'claro' : 'oscuro';
+    try { localStorage.setItem('legal-tema', raiz.dataset.tema); } catch {}
+    pintar();
+  });
+  sistema.addEventListener('change', pintar);
+  pintar();
+  // Al cambiar de idioma se sigue en el mismo apartado.
+  document.querySelector('.idiomas').addEventListener('click', e => { const a = e.target.closest('a'); if (a) a.hash = location.hash; });
+})();
+</script>
 </body>
 </html>
