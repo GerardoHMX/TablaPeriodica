@@ -32,6 +32,7 @@
 
     <link rel="stylesheet" href="tablaPeriodica.css" />
     <link rel="stylesheet" href="tablaAlimentos.css" />
+    <link rel="stylesheet" href="aprendizaje.css" />
     <script src="constantes.js"></script>
     <script src="coincidenciaAlimentos.js"></script>
 </head>
@@ -124,6 +125,36 @@
         </section>
 
         <section id="comoFunciona" class="como-funciona"></section>
+        <section class="aprender" aria-labelledby="aprenderTitulo">
+            <h2 id="aprenderTitulo">Aprende la tabla periódica</h2>
+            <p class="aprendizaje__nota">Elige cómo quieres practicar. Cada pequeño repaso cuenta.</p>
+            <div class="como-funciona aprender__metodos">
+                <article class="tarjeta">
+                    <span class="tarjeta__icono" aria-hidden="true"><svg class="icono"><use href="#i-capas"/></svg></span>
+                    <h3>Flashcards</h3>
+                    <p>Recuerda nombres, símbolos, familias y números de oxidación. Dale la vuelta y comprueba tu respuesta.</p>
+                    <button id="btnAprender" class="enlace-cruzado aprender__boton" type="button">Practicar con flashcards →</button>
+                </article>
+                <article class="tarjeta">
+                    <span class="tarjeta__icono" aria-hidden="true"><svg class="icono"><use href="#i-libro"/></svg></span>
+                    <h3>Frases para recordar</h3>
+                    <p>Relaciona nuestras frases con los elementos, completa los símbolos que faltan y practica la secuencia.</p>
+                    <button id="btnFrases" class="enlace-cruzado aprender__boton" type="button">Aprender con frases →</button>
+                </article>
+                <article class="tarjeta">
+                    <span class="tarjeta__icono" aria-hidden="true"><svg class="icono"><use href="#i-atomo"/></svg></span>
+                    <h3>Emparejar</h3>
+                    <p>Une cada nombre con su símbolo. Empieza con cuatro parejas y aumenta el reto a tu ritmo.</p>
+                    <button id="btnEmparejar" class="enlace-cruzado aprender__boton" type="button">Unir parejas →</button>
+                </article>
+                <article class="tarjeta">
+                    <span class="tarjeta__icono" aria-hidden="true"><svg class="icono"><use href="#i-flechas"/></svg></span>
+                    <h3>Ordenar la frase</h3>
+                    <p>Sigue la historia y coloca los símbolos en orden. Después, inténtalo con los nombres de los elementos.</p>
+                    <button id="btnOrdenar" class="enlace-cruzado aprender__boton" type="button">Ordenar tarjetas →</button>
+                </article>
+            </div>
+        </section>
     </main>
 
     <footer class="pie">
@@ -143,10 +174,23 @@
         <div id="elementDetail" class="modal__cuerpo"></div>
     </dialog>
 
+    <dialog id="aprendizaje" class="modal aprendizaje" aria-labelledby="aprendizajeTitulo">
+        <div class="modal__barra">
+            <strong id="aprendizajeTitulo">Aprende la tabla periódica</strong>
+            <span class="modal__espacio"></span>
+            <button id="cerrarAprendizaje" class="boton-icono" type="button" aria-label="Cerrar aprendizaje"><svg class="icono" aria-hidden="true"><use href="#i-cerrar"/></svg></button>
+        </div>
+        <div id="flashcards" class="modal__cuerpo"></div>
+    </dialog>
+
     <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
     <div id="tooltip" class="tooltip" role="tooltip"></div>
 
     <script src="elementosDeLaTablaPeriodica.js"></script>
+    <script src="flashcards.js"></script>
+    <script src="frasesDatos.js"></script>
+    <script src="frases.js"></script>
+    <script src="juegos.js"></script>
 
     <!-- Promoción de Lienzo Web y botón «Opinar» -->
     <script src="https://tuwebapp.es/widget/v1.js" data-theme="glass" data-feedback="on" defer></script>

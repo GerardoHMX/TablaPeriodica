@@ -1,14 +1,19 @@
 /* Service worker: permite usar la tabla sin conexión.
    Cambia VERSION cada vez que publiques cambios para refrescar la caché. */
-const VERSION = "tabla-v11";
+const VERSION = "tabla-v20";
 const ARCHIVOS = [
     "./",
     "index.html",
     "tablaPeriodica.css",
     "tablaAlimentos.css",
+    "aprendizaje.css",
     "constantes.js",
     "coincidenciaAlimentos.js",
     "elementosDeLaTablaPeriodica.js",
+    "flashcards.js",
+    "frases.js",
+    "frasesDatos.js",
+    "juegos.js",
     "manifest.webmanifest",
     "iconos/icono.svg",
     "iconos/icono-192.png",
@@ -16,7 +21,7 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener("install", (e) => {
-    e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+    e.waitUntil(caches.open(VERSION).then((c) => c.addAll(ARCHIVOS.map((ruta) => new Request(ruta, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {

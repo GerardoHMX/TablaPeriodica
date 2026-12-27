@@ -1,0 +1,54 @@
+/* Flashcards: mismos colores y componentes que las fichas existentes. */
+.aprender { margin-top: clamp(40px, 5vw, 56px); padding-top: 8px; }
+.aprender > h2 { margin: 0 0 8px; }
+.aprender > .aprendizaje__nota { margin: 0; }
+.aprender__metodos { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; align-items: stretch; gap: clamp(10px, 2vw, 16px); margin-top: 24px; }
+.aprender__metodos .tarjeta { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; padding: clamp(12px, 3vw, 20px); overflow-wrap: anywhere; }
+.aprender__metodos .aprender__boton { width: auto; max-width: 100%; min-height: 44px; margin-top: auto; padding: 8px 14px; justify-content: center; text-align: center; flex-shrink: 0; }
+.aprender__metodos .tarjeta p { margin-bottom: 20px; }
+.aprender__boton { background: var(--marca-suave); border: 1px solid var(--marca); }
+.aprendizaje { width: min(660px, calc(100vw - 32px)); }
+.aprendizaje__opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 24px 0; }
+.aprendizaje__opciones label { display: grid; gap: 8px; font-weight: 600; }
+.aprendizaje__opciones select { width: 100%; padding: 12px; border: 1px solid var(--borde); border-radius: var(--radio-s); background: var(--superficie-2); color: var(--texto); font: inherit; }
+.aprendizaje__nota, .flashcard p { color: var(--texto-2); }
+.aprendizaje__progreso { display: flex; justify-content: space-between; gap: 12px; color: var(--texto-2); font-size: .9rem; }
+.aprendizaje progress { width: 100%; height: 7px; margin: 12px 0 24px; accent-color: var(--marca); }
+.flashcard { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 300px; padding: clamp(20px, 4vw, 36px); border: 1px solid var(--borde); border-radius: var(--radio-m); background: var(--superficie-2); text-align: center; box-shadow: var(--sombra-1); }
+.flashcard h2, .flashcard p { margin: 0; }
+.flashcard__respuesta { color: var(--marca); font-size: clamp(1.7rem, 5vw, 2.5rem); overflow-wrap: anywhere; }
+.flashcard__acciones { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.aprendizaje :focus-visible { outline: 2px solid var(--marca); outline-offset: 4px; }
+
+/* Frases: lectura y práctica dentro del mismo diálogo de aprendizaje. */
+.frases__pasos { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.frases__pasos [aria-pressed="true"] { background: var(--marca-suave); border: 1px solid var(--marca); }
+.frases__pasos button:disabled { opacity: .5; cursor: not-allowed; }
+.frases__cita { margin: 16px 0; padding: 20px; background: var(--superficie-2); border-left: 4px solid var(--marca); border-radius: var(--radio-s); font-size: 1.15rem; line-height: 1.7; }
+.frases__secuencia { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; padding: 0; list-style: none; margin: 20px 0; }
+.frases__secuencia li { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 12px 8px; border: 1px solid var(--borde); border-radius: var(--radio-s); text-align: center; min-width: 0; overflow-wrap: anywhere; }
+.frases__secuencia strong { color: var(--marca); font-size: 1.4rem; }
+.frases__secuencia span, .frases__secuencia label { font-size: .85rem; }
+.frases__pista { color: var(--texto-2); }
+.frases__secuencia input { width: 65px; padding: 8px; text-align: center; }
+.frases__secuencia input { font: inherit; background: var(--superficie-2); color: var(--texto); border: 1px solid var(--borde); border-radius: var(--radio-s); }
+.frases__secuencia input[aria-invalid="true"] { border: 2px solid var(--marca); }
+#fraseResultado { margin-top: 20px; }
+
+/* Emparejar y ordenar: tarjetas con los colores del tema actual. */
+.juego__parejas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.juego__parejas section { display: grid; align-content: start; gap: 10px; min-width: 0; }
+.juego__parejas h3 { margin: 0 0 4px; }
+.juego__pieza { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; padding: 12px; border: 1px solid var(--borde); border-radius: var(--radio-s); color: var(--texto); background: var(--superficie-2); font: inherit; font-weight: 600; cursor: pointer; overflow-wrap: anywhere; }
+.juego__pieza:not(:disabled):hover, .juego__pieza[aria-pressed="true"] { background: var(--marca-suave); border-color: var(--marca); color: var(--marca); }
+.juego__pieza[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--marca); }
+.juego__pieza:disabled { cursor: default; opacity: .5; }
+.juego__pieza--resuelta:disabled { opacity: 1; color: var(--marca); background: var(--marca-suave); }
+.juego__estado { min-height: 3em; margin: 16px 0; color: var(--texto-2); }
+.juego__orden { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 8px; padding: 0; list-style: none; }
+.juego__orden li { min-width: 0; }
+.juego__orden .juego__pieza { width: 100%; height: 100%; }
+.juego__hueco { display: flex; align-items: center; justify-content: center; min-height: 76px; height: 100%; padding: 12px; color: var(--texto-2); border: 1px dashed var(--borde); border-radius: var(--radio-s); }
+.juego__banco { display: flex; flex-wrap: wrap; gap: 8px; }
+.juego__banco .juego__pieza { flex: 1 1 90px; }
+.aprendizaje .enlace-cruzado:disabled { opacity: .5; cursor: not-allowed; }

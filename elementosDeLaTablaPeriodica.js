@@ -700,6 +700,7 @@ cuerpoModal.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
+    if (document.querySelector("#aprendizaje")?.open) return;
     if (modal.open && (e.key === "ArrowRight" || e.key === "ArrowLeft")) {
         navegar(e.key === "ArrowRight" ? 1 : -1);
         e.preventDefault();
